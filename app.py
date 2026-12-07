@@ -217,11 +217,21 @@ def aptitude_page(user):
         if saved_review:
             with st.expander("Open detailed answer review", expanded=False):
                 for item in saved_review:
-                    st.markdown(f"**Q{item['question_no']}. [{item['category']}] {item['question']}**")
+                    st.markdown(
+                        f"**Q{item['question_no']}. "
+                        f"[{item['category']}] {item['question']}**"
+                    )
+
                     st.write(f"Your answer: {item['selected_answer']}")
                     st.write(f"Correct answer: {item['correct_answer']}")
+
                     st.caption(item['explanation'])
-                    st.success("Correct") if item['is_correct'] else st.error("Incorrect")
+
+                    if item['is_correct']:
+                        st.success("Correct")
+                    else:
+                        st.error("Incorrect")
+
                     st.divider()
         else:
             st.caption("Detailed review is not available for older attempts made before answer-review saving was added.")
