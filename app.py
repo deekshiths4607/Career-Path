@@ -14,7 +14,25 @@ page_bg, panel_bg, text_color, muted, border = "#f4f7fb", "#ffffff", "#17243b", 
 input_bg, metric_bg = "#ffffff", "#ffffff"
 st.markdown(f"""
 <style>
-:root {{ color-scheme: light; }}
+:root {{ color-scheme: light !important; }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"],
+[data-testid="stMain"], [data-testid="stHeader"], [data-testid="stSidebar"],
+[data-testid="stBottom"], .stApp {{
+    color-scheme: light !important;
+    background-color: #f4f7fb !important;
+    color: #17243b !important;
+}}
+[data-testid="stSidebar"] {{ background-color: #ffffff !important; }}
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"],
+[data-testid="stCaptionContainer"], label, p, li, h1, h2, h3, h4, h5, h6 {{
+    color: #17243b;
+}}
+input, textarea, [data-baseweb="select"], [data-baseweb="input"] {{
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #17243b !important;
+}}
+
 .stApp {{ background: {page_bg}; color: {text_color}; }}
 .block-container {{ padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1240px; }}
 [data-testid="stHeader"] {{ background: transparent; }}
