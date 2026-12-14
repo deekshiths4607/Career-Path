@@ -24,7 +24,3 @@ RUN LOCALLY
    python -m streamlit run app.py
 5. Open http://localhost:8501
 
-DEMO ADMIN LOGIN
-Email: admin@careerpath.com
-Password: Admin@123
-Change the demo password before deploying for real users.
